@@ -73,11 +73,9 @@ final class PlayerController: ObservableObject {
         endObserver = NotificationCenter.default.addObserver(
             forName: .AVPlayerItemDidPlayToEndTime, object: nil, queue: .main
         ) { [weak self] note in
-            guard let self,
-                  let item = note.object as? AVPlayerItem,
-                  item == self.player.currentItem else { return }
+            guard let self, let item = note.object as? AVPlayerItem else { return }
             MainActor.assumeIsolated {
-                self.episodeEnded()
+                if item == self.player.currentItem { self.episodeEnded() }
             }
         }
     }
